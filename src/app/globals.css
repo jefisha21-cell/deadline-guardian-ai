@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Display:wght@400;500;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Google brand palette */
+  --g-blue:    #1a73e8;
+  --g-blue-lt: #e8f0fe;
+  --g-blue-dk: #1557b0;
+  --g-red:     #d93025;
+  --g-red-lt:  #fce8e6;
+  --g-yellow:  #f9ab00;
+  --g-yel-lt:  #fef7e0;
+  --g-green:   #188038;
+  --g-grn-lt:  #e6f4ea;
+  --g-orange:  #e8710a;
+  --g-org-lt:  #fce8d6;
+
+  /* Neutrals */
+  --surface:   #ffffff;
+  --bg:        #f8f9fa;
+  --bg2:       #f1f3f4;
+  --border:    #dadce0;
+  --text-pri:  #202124;
+  --text-sec:  #5f6368;
+  --text-ter:  #80868b;
+
+  /* Risk colors */
+  --safe:     #188038;
+  --safe-bg:  #e6f4ea;
+  --watch:    #f9ab00;
+  --watch-bg: #fef7e0;
+  --atrisk:   #e8710a;
+  --atrisk-bg:#fce8d6;
+  --critical: #d93025;
+  --crit-bg:  #fce8e6;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(60,64,67,0.12), 0 1px 2px rgba(60,64,67,0.08);
+  --shadow-md: 0 2px 6px rgba(60,64,67,0.15), 0 1px 4px rgba(60,64,67,0.10);
+  --shadow-lg: 0 4px 16px rgba(60,64,67,0.18), 0 2px 8px rgba(60,64,67,0.12);
+  --transition: 0.18s ease;
+}
+
+html, body {
+  font-family: 'Google Sans', 'Roboto', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text-pri);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--g-blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-ter); }
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 20px; border-radius: 20px; font-size: 14px;
+  font-weight: 500; cursor: pointer; border: none;
+  transition: var(--transition); font-family: inherit;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--g-blue); color: #fff; }
+.btn-primary:hover { background: var(--g-blue-dk); box-shadow: var(--shadow-sm); }
+.btn-outline { background: transparent; color: var(--g-blue); border: 1px solid var(--border); }
+.btn-outline:hover { background: var(--g-blue-lt); }
+.btn-danger { background: var(--g-red); color: #fff; }
+.btn-danger:hover { background: #b52a20; }
+.btn-ghost { background: transparent; color: var(--text-sec); }
+.btn-ghost:hover { background: var(--bg2); }
+.btn-sm { padding: 5px 14px; font-size: 13px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.risk-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 500;
+}
+.risk-Safe     { background: var(--safe-bg);  color: var(--safe); }
+.risk-Watch    { background: var(--watch-bg); color: #b06000; }
+.risk-At-Risk  { background: var(--atrisk-bg);color: var(--atrisk); }
+.risk-Critical { background: var(--crit-bg);  color: var(--critical); }
+
+.category-badge {
+  display: inline-flex; align-items: center;
+  padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 500;
+  background: var(--bg2); color: var(--text-sec);
+  text-transform: capitalize;
+}
+
+input, textarea, select {
+  font-family: inherit; font-size: 14px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 10px 14px; outline: none; width: 100%;
+  background: var(--surface); color: var(--text-pri);
+  transition: border-color var(--transition);
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--g-blue);
+  box-shadow: 0 0 0 3px rgba(26,115,232,0.12);
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2s infinite;
+}
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg2) 25%, var(--border) 50%, var(--bg2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
