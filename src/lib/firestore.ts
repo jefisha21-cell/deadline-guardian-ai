@@ -38,20 +38,23 @@ export async function getTask(id: string): Promise<Task | null> {
 export async function getUserTasks(userId: string): Promise<Task[]> {
   const q = query(
     collection(db, 'tasks'),
-    where('userId', '==', userId),
-    orderBy('deadline', 'asc')
+    where('userId', '==', userId)
   )
   const snap = await getDocs(q)
-  return snap.docs.map(d => d.data() as Task)
+  const tasks = snap.docs.map(d => d.data() as Task)
+  return tasks.sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime())
 }
 
 export function subscribeToUserTasks(userId: string, cb: (tasks: Task[]) => void) {
   const q = query(
     collection(db, 'tasks'),
-    where('userId', '==', userId),
-    orderBy('deadline', 'asc')
+    where('userId', '==', userId)
   )
-  return onSnapshot(q, snap => cb(snap.docs.map(d => d.data() as Task)))
+  return onSnapshot(q, snap => {
+    const tasks = snap.docs.map(d => d.data() as Task)
+    tasks.sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime())
+    cb(tasks)
+  })
 }
 
 // ── Subtasks ───────────────────────────────────────────────────────────────
@@ -64,9 +67,10 @@ export async function updateSubtask(id: string, updates: Partial<Subtask>): Prom
 }
 
 export async function getTaskSubtasks(taskId: string): Promise<Subtask[]> {
-  const q = query(collection(db, 'subtasks'), where('taskId', '==', taskId), orderBy('priority'))
+  const q = query(collection(db, 'subtasks'), where('taskId', '==', taskId))
   const snap = await getDocs(q)
-  return snap.docs.map(d => d.data() as Subtask)
+  const subtasks = snap.docs.map(d => d.data() as Subtask)
+  return subtasks.sort((a, b) => a.priority - b.priority)
 }
 
 // ── Plans ──────────────────────────────────────────────────────────────────
@@ -89,11 +93,11 @@ export async function getUserAlerts(userId: string): Promise<Alert[]> {
   const q = query(
     collection(db, 'alerts'),
     where('userId', '==', userId),
-    orderBy('createdAt', 'desc'),
     limit(20)
   )
   const snap = await getDocs(q)
-  return snap.docs.map(d => d.data() as Alert)
+  const alerts = snap.docs.map(d => d.data() as Alert)
+  return alerts.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
 }
 
 export async function markAlertRead(id: string): Promise<void> {
@@ -104,10 +108,13 @@ export function subscribeToAlerts(userId: string, cb: (alerts: Alert[]) => void)
   const q = query(
     collection(db, 'alerts'),
     where('userId', '==', userId),
-    where('read', '==', false),
-    orderBy('createdAt', 'desc')
+    where('read', '==', false)
   )
-  return onSnapshot(q, snap => cb(snap.docs.map(d => d.data() as Alert)))
+  return onSnapshot(q, snap => {
+    const alerts = snap.docs.map(d => d.data() as Alert)
+    alerts.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    cb(alerts)
+  })
 }
 
 // ── Activity Logs ──────────────────────────────────────────────────────────
@@ -119,9 +126,9 @@ export async function getUserActivity(userId: string, limitCount = 50): Promise<
   const q = query(
     collection(db, 'activityLogs'),
     where('userId', '==', userId),
-    orderBy('createdAt', 'desc'),
     limit(limitCount)
   )
   const snap = await getDocs(q)
-  return snap.docs.map(d => d.data() as ActivityLog)
+  const logs = snap.docs.map(d => d.data() as ActivityLog)
+  return logs.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
 }

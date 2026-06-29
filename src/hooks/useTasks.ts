@@ -15,12 +15,22 @@ export function useTasks() {
       setLoading(false)
       return
     }
+
     setLoading(true)
+
+    // Safety timeout — never show skeletons for more than 5 seconds
+    const timeout = setTimeout(() => setLoading(false), 5000)
+
     const unsubscribe = subscribeToUserTasks(user.uid, (t) => {
       setTasks(t)
       setLoading(false)
+      clearTimeout(timeout)
     })
-    return unsubscribe
+
+    return () => {
+      unsubscribe()
+      clearTimeout(timeout)
+    }
   }, [user])
 
   const pendingTasks = tasks.filter(t => t.status !== 'completed')
